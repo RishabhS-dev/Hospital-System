@@ -1,0 +1,241 @@
+/* Doctor Dashboard - Modern Medical Theme */
+
+.doctor-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.doctor-dashboard h2 {
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.doctor-dashboard h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 2px;
+}
+
+.appointment-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 5px solid #3498db;
+  position: relative;
+  overflow: hidden;
+}
+
+.appointment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
+  border-radius: 0 0 0 100%;
+}
+
+.appointment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.appointment-card p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  color: #34495e;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.appointment-card p strong {
+  color: #2c3e50;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 100px;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.confirm-btn:hover {
+  background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+  transform: translateY(-2px);
+}
+
+.confirm-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+.prescription-box {
+  width: 100%;
+  min-height: 150px;
+  padding: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  resize: vertical;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+  position: relative;
+  z-index: 1;
+}
+
+.prescription-box:focus {
+  outline: none;
+  border-color: #3498db;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.prescription-box::placeholder {
+  color: #95a5a6;
+  font-style: italic;
+}
+
+/* Status Badge Styling */
+.appointment-card p:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.appointment-card p:nth-child(2) strong::after {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 0.5rem;
+  animation: pulse 2s infinite;
+}
+
+/* Status indicator colors */
+.appointment-card p:nth-child(2):has(+ button.confirm-btn) strong::after {
+  background-color: #f39c12; /* Pending - Orange */
+}
+
+.appointment-card p:nth-child(2):has(+ textarea) strong::after {
+  background-color: #2ecc71; /* Confirmed - Green */
+}
+
+/* Empty State */
+.doctor-dashboard:has(.appointment-card:not(:first-child)) {
+  /* Styles when appointments exist */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .doctor-dashboard {
+    padding: 1rem;
+  }
+
+  .doctor-dashboard h2 {
+    font-size: 2rem;
+  }
+
+  .appointment-card {
+    padding: 1.5rem;
+  }
+
+  .confirm-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .prescription-box {
+    min-height: 120px;
+  }
+}
+
+/* Animation for pulse effect */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Loading animation (optional - can be added to component) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.appointment-card {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.appointment-card:nth-child(2) { animation-delay: 0.1s; }
+.appointment-card:nth-child(3) { animation-delay: 0.2s; }
+.appointment-card:nth-child(4) { animation-delay: 0.3s; }
+.appointment-card:nth-child(5) { animation-delay: 0.4s; }
+
+/* Scrollbar styling */
+.prescription-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.prescription-box::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.prescription-box::-webkit-scrollbar-thumb {
+  background: #3498db;
+  border-radius: 10px;
+}
+
+.prescription-box::-webkit-scrollbar-thumb:hover {
+  background: #2980b9;
+}
